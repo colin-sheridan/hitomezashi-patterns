@@ -128,7 +128,7 @@ export default function Grid() {
       if (index < ROWS) regenerateRow(index);
       else regenerateCol(index - ROWS);
       index = (index + 1) % total;
-    }, 5000);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 
@@ -154,13 +154,14 @@ export default function Grid() {
 
           // Dynamic Tailwind classes for each cell
           const classes = [
+            'transition duration-500 ease-in-out',
             'box-border',
             'rounded-sm',
             topBorder && `border-t-2 ${isLastRow ? 'border-green-400' : 'border-black'}`,
             leftBorder && `border-l-2 ${isLastCol ? 'border-green-400' : 'border-black'}`,
             x === COLS - 1 && 'border-r border-black',
             y === ROWS - 1 && 'border-b border-black',
-            regionColors[rid] === 0 ? 'bg-gray-200' : 'bg-blue-400'
+            regionColors[rid] === 0 ? 'bg-gray-200' : 'bg-violet-400'
           ]
             .filter(Boolean)
             .join(' ');
